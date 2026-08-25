@@ -1,63 +1,68 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Moon, Sun, Menu, X } from "lucide-react"
-import Link from "next/link"
-import { motion, AnimatePresence } from "framer-motion"
-import { useLanguage } from "@/components/language-provider"
+import { useState, useEffect } from "react";
+import { Button } from "@/components/ui/button";
+import { Moon, Sun, Menu, X } from "lucide-react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { useLanguage } from "@/components/language-provider";
 
 export function Header() {
-  const [theme, setTheme] = useState<"light" | "dark">("dark")
-  const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [activeSection, setActiveSection] = useState("#home")
-  const { language, toggleLanguage } = useLanguage()
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("#home");
+  const { language, toggleLanguage } = useLanguage();
 
   useEffect(() => {
-    // Check system preference on mount
-    const isDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null
-    const initialTheme = savedTheme || (isDark ? "dark" : "light")
+    const savedTheme = localStorage.getItem("theme") as "light" | "dark" | null;
+    const initialTheme = savedTheme || "dark";
 
-    setTheme(initialTheme)
-    document.documentElement.classList.toggle("dark", initialTheme === "dark")
+    setTheme(initialTheme);
+    document.documentElement.classList.toggle("dark", initialTheme === "dark");
 
     // Handle scroll
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20)
-    }
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
-    const sectionIds = ["home", "about", "experience", "projects", "skills", "contact"]
+    const sectionIds = [
+      "home",
+      "about",
+      "experience",
+      "projects",
+      "skills",
+      "contact",
+    ];
 
     const updateActiveSection = () => {
-      const markerY = 120
+      const markerY = 120;
       for (const id of sectionIds) {
-        const el = document.getElementById(id)
-        if (!el) continue
-        const rect = el.getBoundingClientRect()
+        const el = document.getElementById(id);
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
         if (rect.top <= markerY && rect.bottom >= markerY) {
-          setActiveSection(`#${id}`)
-          return
+          setActiveSection(`#${id}`);
+          return;
         }
       }
-    }
+    };
 
-    updateActiveSection()
-    window.addEventListener("scroll", updateActiveSection, { passive: true })
-    return () => window.removeEventListener("scroll", updateActiveSection)
-  }, [])
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    return () => window.removeEventListener("scroll", updateActiveSection);
+  }, []);
 
   const toggleTheme = () => {
-    const newTheme = theme === "light" ? "dark" : "light"
-    setTheme(newTheme)
-    document.documentElement.classList.toggle("dark", newTheme === "dark")
-    localStorage.setItem("theme", newTheme)
-  }
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    document.documentElement.classList.toggle("dark", newTheme === "dark");
+    localStorage.setItem("theme", newTheme);
+  };
 
   const navItems = [
     { href: "#home", label: "Home", labelAr: "الرئيسية" },
@@ -66,7 +71,7 @@ export function Header() {
     { href: "#projects", label: "Projects", labelAr: "المشاريع" },
     { href: "#skills", label: "Skills", labelAr: "المهارات" },
     { href: "#contact", label: "Contact", labelAr: "التواصل" },
-  ]
+  ];
 
   return (
     <header
@@ -92,14 +97,16 @@ export function Header() {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center gap-1 rounded-full border border-border/60 bg-background/50 p-1">
               {navItems.map((item) => {
-                const isActive = activeSection === item.href
+                const isActive = activeSection === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={() => setIsMenuOpen(false)}
                     className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${
-                      isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                      isActive
+                        ? "text-foreground"
+                        : "text-muted-foreground hover:text-foreground"
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -107,12 +114,18 @@ export function Header() {
                       <motion.span
                         layoutId="activeNavPill"
                         className="absolute inset-0 rounded-full bg-primary/10"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 30,
+                        }}
                       />
                     )}
-                    <span className="relative z-10">{language === "ar" ? item.labelAr : item.label}</span>
+                    <span className="relative z-10">
+                      {language === "ar" ? item.labelAr : item.label}
+                    </span>
                   </Link>
-                )
+                );
               })}
             </nav>
 
@@ -133,7 +146,11 @@ export function Header() {
                 className="rounded-full bg-background/40 border border-border/60 hover:bg-background/60"
                 aria-label="Toggle theme"
               >
-                {theme === "light" ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+                {theme === "light" ? (
+                  <Moon className="h-5 w-5" />
+                ) : (
+                  <Sun className="h-5 w-5" />
+                )}
               </Button>
 
               <Button
@@ -143,7 +160,11 @@ export function Header() {
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
                 aria-label="Toggle menu"
               >
-                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {isMenuOpen ? (
+                  <X className="h-5 w-5" />
+                ) : (
+                  <Menu className="h-5 w-5" />
+                )}
               </Button>
             </div>
           </div>
@@ -161,7 +182,7 @@ export function Header() {
                 <div className="p-3">
                   <div className="flex flex-col gap-1">
                     {navItems.map((item) => {
-                      const isActive = activeSection === item.href
+                      const isActive = activeSection === item.href;
                       return (
                         <Link
                           key={item.href}
@@ -175,7 +196,7 @@ export function Header() {
                         >
                           {language === "ar" ? item.labelAr : item.label}
                         </Link>
-                      )
+                      );
                     })}
                   </div>
                 </div>
@@ -185,5 +206,5 @@ export function Header() {
         </div>
       </div>
     </header>
-  )
+  );
 }

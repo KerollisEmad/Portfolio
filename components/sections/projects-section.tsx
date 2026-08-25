@@ -1,18 +1,24 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ExternalLink, Github } from "lucide-react"
-import Image from "next/image"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ExternalLink, Github } from "lucide-react";
+import Image from "next/image";
 
-type TechnologyFilter = "all" | "htmlcss" | "javascript" | "react" | "nextjs"
+type TechnologyFilter = "all" | "htmlcss" | "javascript" | "react" | "nextjs";
 
 export function ProjectsSection() {
-  const [activeFilter, setActiveFilter] = useState<TechnologyFilter>("all")
-  
+  const [activeFilter, setActiveFilter] = useState<TechnologyFilter>("all");
+
   const projects = [
     {
       title: "DevFolio — Developer Portfolio",
@@ -21,8 +27,8 @@ export function ProjectsSection() {
       image: "/design-system-library.png",
       technologies: ["HTML", "CSS", "Bootstrap"],
       techTags: ["htmlcss"] as TechnologyFilter[],
-      demo: "https://kerollisemad.github.io/DevFolio/",
-      github: "https://github.com/KerollisEmad/DevFolio",
+      demo: "https://kerollisemad.github.io/DevFolio_Bootstrab/",
+      github: "https://github.com/KerollisEmad/DevFolio_Bootstrab",
     },
     {
       title: "Weather App",
@@ -31,25 +37,33 @@ export function ProjectsSection() {
       image: "/weather-dashboard-app-interface.jpg",
       technologies: ["HTML", "CSS", "JavaScript", "API"],
       techTags: ["htmlcss", "javascript"] as TechnologyFilter[],
-      demo: "https://kerollisemad.github.io/Weather-App/",
-      github: "https://github.com/KerollisEmad/Weather-App",
+      demo: "https://kerollisemad.github.io/Weather/",
+      github: "https://github.com/KerollisEmad/Weather",
     },
     {
       title: "Bookmarker App",
       description:
         "Bookmark manager app to save and organize favorite sites in a simple table using JavaScript CRUD operations.",
-        image: "/design-system-library.png",
-        technologies: ["HTML", "CSS", "JavaScript"],
+      image: "/design-system-library.png",
+      technologies: ["HTML", "CSS", "JavaScript"],
       techTags: ["htmlcss", "javascript"] as TechnologyFilter[],
-      demo: "https://kerollisemad.github.io/Bookmarker-App/",
-      github: "https://github.com/KerollisEmad/Bookmarker-App",
+      demo: "https://kerollisemad.github.io/Bookmarker_JS_CRUDS/",
+      github: "https://github.com/KerollisEmad/Bookmarker_JS_CRUDS",
     },
     {
       title: "FreshCard — E-Commerce App",
       description:
         "Full-featured e-commerce application with product filtering, cart management, wishlist, authentication, and online payment integration. Built with a clean API structure and mobile-first design.",
       image: "/modern-ecommerce-interface.png",
-      technologies: ["React", "Tailwind CSS", "React Query", "Axios", "Formik", "Yup", "Vite"],
+      technologies: [
+        "React",
+        "Tailwind CSS",
+        "React Query",
+        "Axios",
+        "Formik",
+        "Yup",
+        "Vite",
+      ],
       techTags: ["react", "javascript"] as TechnologyFilter[],
       demo: "https://fresh-card-olae.vercel.app",
       github: "https://github.com/KerollisEmad/FreshCard",
@@ -81,10 +95,10 @@ export function ProjectsSection() {
       image: "/modern-saas-landing-page.jpg",
       technologies: ["HTML", "CSS", "Bootstrap"],
       techTags: ["htmlcss"] as TechnologyFilter[],
-      demo: "https://kerollisemad.github.io/Mealify/",
-      github: "https://github.com/KerollisEmad/Mealify",
+      demo: "https://kerollisemad.github.io/Mealify_Html_Css/",
+      github: "https://github.com/KerollisEmad/Mealify_Html_Css",
     },
-  ]
+  ];
 
   const filters: { label: string; value: TechnologyFilter }[] = [
     { label: "All", value: "all" },
@@ -92,10 +106,12 @@ export function ProjectsSection() {
     { label: "JavaScript", value: "javascript" },
     { label: "React", value: "react" },
     { label: "Next.js", value: "nextjs" },
-  ]
+  ];
 
   const filteredProjects =
-    activeFilter === "all" ? projects : projects.filter((project) => project.techTags.includes(activeFilter))
+    activeFilter === "all"
+      ? projects
+      : projects.filter((project) => project.techTags.includes(activeFilter));
 
   return (
     <section id="projects" className="py-20 px-4">
@@ -107,8 +123,12 @@ export function ProjectsSection() {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-          <p className="text-muted-foreground text-lg mb-8">Filter by technology</p>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Featured Projects
+          </h2>
+          <p className="text-muted-foreground text-lg mb-8">
+            Filter by technology
+          </p>
 
           {/* Filter Buttons */}
           <div className="flex flex-wrap justify-center gap-3">
@@ -151,10 +171,16 @@ export function ProjectsSection() {
                 </CardHeader>
 
                 <CardContent className="flex-1">
-                  <p className="text-muted-foreground mb-4 leading-relaxed text-sm">{project.description}</p>
+                  <p className="text-muted-foreground mb-4 leading-relaxed text-sm">
+                    {project.description}
+                  </p>
                   <div className="flex flex-wrap gap-2">
                     {project.technologies.map((tech, techIndex) => (
-                      <Badge key={techIndex} variant="secondary" className="text-xs">
+                      <Badge
+                        key={techIndex}
+                        variant="secondary"
+                        className="text-xs"
+                      >
                         {tech}
                       </Badge>
                     ))}
@@ -163,13 +189,26 @@ export function ProjectsSection() {
 
                 <CardFooter className="flex gap-3">
                   <Button asChild className="flex-1 gap-2" size="sm">
-                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <ExternalLink className="h-4 w-4" />
                       Live Demo
                     </a>
                   </Button>
-                  <Button asChild variant="outline" className="flex-1 gap-2 bg-transparent" size="sm">
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="flex-1 gap-2 bg-transparent"
+                    size="sm"
+                  >
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       <Github className="h-4 w-4" />
                       Code
                     </a>
@@ -181,5 +220,5 @@ export function ProjectsSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }

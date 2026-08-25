@@ -77,10 +77,7 @@ export function Footer() {
         <div className="pt-8 border-t border-border text-center text-sm text-muted-foreground">
           <p>
             © {new Date().getFullYear()}{" "}
-            {language === "ar" ? "مطور واجهات أمامية. جميع الحقوق محفوظة." : "Frontend Developer. All rights reserved."}
-          </p>
-          <p className="mt-2">
-            {language === "ar" ? "تم البناء باستخدام Next.js وTailwind CSS وFramer Motion" : "Built with Next.js, Tailwind CSS, and Framer Motion"}
+            {language === "ar" ? "Kerollis Emad. جميع الحقوق محفوظة." : "Kerollis Emad. All rights reserved."}
           </p>
         </div>
       </div>

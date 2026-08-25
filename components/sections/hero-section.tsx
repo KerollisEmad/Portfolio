@@ -1,47 +1,122 @@
-"use client"
+"use client";
 
-import { Button } from "@/components/ui/button"
-import { Github, Linkedin, Mail, MessageCircle, Download, ArrowRight } from "lucide-react"
-import { motion, AnimatePresence } from "framer-motion"
-import Image from "next/image"
-import { useState, useEffect } from "react"
-import { useLanguage } from "@/components/language-provider"
+import { Button } from "@/components/ui/button";
+import {
+  Github,
+  Linkedin,
+  Mail,
+  MessageCircle,
+  Download,
+  ArrowRight,
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
+import { useState, useEffect } from "react";
+import { useLanguage } from "@/components/language-provider";
 
 export function HeroSection() {
-  const { language } = useLanguage()
-  const [currentTech, setCurrentTech] = useState(0)
-  const technologies = language === "ar" ? ["React.js", "Next.js"] : ["React.js", "Next.js"]
+  const { language } = useLanguage();
+  const [currentTech, setCurrentTech] = useState(0);
+  const technologies =
+    language === "ar" ? ["React.js", "Next.js"] : ["React.js", "Next.js"];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentTech((prev) => (prev + 1) % technologies.length)
-    }, 3000)
+      setCurrentTech((prev) => (prev + 1) % technologies.length);
+    }, 3000);
 
-    return () => clearInterval(interval)
-  }, [])
+    return () => clearInterval(interval);
+  }, []);
 
-  const [hoveredSocial, setHoveredSocial] = useState<number | null>(null)
+  const [hoveredSocial, setHoveredSocial] = useState<number | null>(null);
 
   const socialLinks = [
     { icon: Github, href: "https://github.com/KerollisEmad", label: "GitHub" },
-    { icon: Linkedin, href: "https://www.linkedin.com/in/kerollis-emad-2ba57a38a", label: "LinkedIn" },
+    {
+      icon: Linkedin,
+      href: "https://www.linkedin.com/in/kerollis-emad-2ba57a38a",
+      label: "LinkedIn",
+    },
     { icon: Mail, href: "mailto:Kerollis.emad.0@gmail.com", label: "Email" },
-    { icon: MessageCircle, href: "https://wa.me/201055495620", label: "WhatsApp" },
-  ]
+    {
+      icon: MessageCircle,
+      href: "https://wa.me/201055495620",
+      label: "WhatsApp",
+    },
+  ];
 
   const floatingSymbols = [
-    { symbol: "<>", top: "12%", left: "8%", duration: 8, delay: 0, size: "text-2xl md:text-3xl" },
-    { symbol: "{}", top: "22%", right: "10%", duration: 10, delay: 0.5, size: "text-3xl md:text-4xl" },
-    { symbol: "[]", top: "55%", left: "5%", duration: 9, delay: 1, size: "text-xl md:text-2xl" },
-    { symbol: "()", top: "68%", right: "8%", duration: 11, delay: 1.5, size: "text-2xl md:text-3xl" },
-    { symbol: "//", top: "38%", left: "15%", duration: 7, delay: 0.8, size: "text-lg md:text-xl" },
-    { symbol: "=>", top: "18%", right: "22%", duration: 12, delay: 0.3, size: "text-xl md:text-2xl" },
-    { symbol: ";</>", top: "75%", left: "18%", duration: 13, delay: 2, size: "text-lg md:text-xl" },
-    { symbol: "#", top: "45%", right: "18%", duration: 9, delay: 1.2, size: "text-2xl md:text-3xl" },
-  ]
+    {
+      symbol: "<>",
+      top: "12%",
+      left: "8%",
+      duration: 8,
+      delay: 0,
+      size: "text-2xl md:text-3xl",
+    },
+    {
+      symbol: "{}",
+      top: "22%",
+      right: "10%",
+      duration: 10,
+      delay: 0.5,
+      size: "text-3xl md:text-4xl",
+    },
+    {
+      symbol: "[]",
+      top: "55%",
+      left: "5%",
+      duration: 9,
+      delay: 1,
+      size: "text-xl md:text-2xl",
+    },
+    {
+      symbol: "()",
+      top: "68%",
+      right: "8%",
+      duration: 11,
+      delay: 1.5,
+      size: "text-2xl md:text-3xl",
+    },
+    {
+      symbol: "//",
+      top: "38%",
+      left: "15%",
+      duration: 7,
+      delay: 0.8,
+      size: "text-lg md:text-xl",
+    },
+    {
+      symbol: "=>",
+      top: "18%",
+      right: "22%",
+      duration: 12,
+      delay: 0.3,
+      size: "text-xl md:text-2xl",
+    },
+    {
+      symbol: ";</>",
+      top: "75%",
+      left: "18%",
+      duration: 13,
+      delay: 2,
+      size: "text-lg md:text-xl",
+    },
+    {
+      symbol: "#",
+      top: "45%",
+      right: "18%",
+      duration: 9,
+      delay: 1.2,
+      size: "text-2xl md:text-3xl",
+    },
+  ];
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center pt-20 px-4 overflow-hidden">
+    <section
+      id="home"
+      className="relative min-h-screen flex items-center justify-center pt-20 px-4 overflow-hidden"
+    >
       {/* Floating dev symbols */}
       {floatingSymbols.map((item, index) => (
         <motion.span
@@ -83,42 +158,183 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-6"
             >
-              {language === "ar" ? "متاح للعمل الحر" : "Available for Freelance"}
+              {language === "ar" ? "Available Now" : "Available Now"}
             </motion.div>
-
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold mx-4 text-balance"
+              transition={{
+                duration: 0.6,
+                delay: 0.3,
+                ease: "easeOut",
+              }}
+              className="
+    mx-auto
+    flex
+    w-full
+    max-w-5xl
+    flex-col
+    items-center
+    px-4
+    text-center
+    tracking-tight
+  "
             >
-              {language === "ar" ? "مطور واجهات أمامية" : "Frontend Developer"}{" "}
-              <span className="inline-block">
-                <span className="text-muted-foreground">|</span>{" "}
-                <AnimatePresence mode="wait">
-                  <motion.span
-                    key={currentTech}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -20 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-primary inline-block"
+              {/* Name */}
+              <span
+                className="
+      block
+      text-3xl
+      font-bold
+      leading-tight
+      sm:text-4xl
+      md:text-5xl
+      lg:text-6xl
+      xl:text-7xl
+    "
+              >
+                {language === "ar" ? (
+                  "كيرولس عماد"
+                ) : (
+                  <>
+                    Hi, I'm <span className="text-primary">Kerollis Emad</span>
+                  </>
+                )}
+              </span>
+
+              {/* Job Title */}
+              <span
+                className="
+      mt-2
+      block
+      text-2xl
+      font-semibold
+      leading-tight
+      sm:mt-3
+      sm:text-3xl
+      md:text-4xl
+      lg:text-5xl
+    "
+              >
+                {language === "ar" ? (
+                  "مطور واجهات أمامية"
+                ) : (
+                  <>
+                    a{" "}
+                    <span className="text-muted-foreground">
+                      Frontend Developer
+                    </span>
+                  </>
+                )}
+              </span>
+
+              {/* Technology */}
+              <span
+                className="
+      mt-5
+      flex
+      h-10
+      items-center
+      justify-center
+      sm:mt-6
+      sm:h-12
+      md:h-14
+    "
+              >
+                {/* Separator */}
+                <span
+                  className="
+        mr-2
+        text-xl
+        font-light
+        text-muted-foreground/60
+        sm:mr-3
+        sm:text-2xl
+        md:text-3xl
+      "
+                >
+                  |
+                </span>
+
+                {/* Animated Technology */}
+                <span
+                  className="
+        relative
+        inline-grid
+        min-w-[150px]
+        justify-items-start
+        overflow-hidden
+        text-left
+        sm:min-w-[190px]
+        md:min-w-[230px]
+        lg:min-w-[260px]
+      "
+                >
+                  {/* Prevent layout shift */}
+                  <span
+                    aria-hidden="true"
+                    className="
+          invisible
+          col-start-1
+          row-start-1
+          whitespace-nowrap
+          text-xl
+          font-semibold
+          sm:text-2xl
+          md:text-3xl
+          lg:text-4xl
+        "
                   >
-                    {technologies[currentTech]}
-                  </motion.span>
-                </AnimatePresence>
+                    TypeScript
+                  </span>
+
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={currentTech}
+                      initial={{
+                        opacity: 0,
+                        y: 18,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                      }}
+                      exit={{
+                        opacity: 0,
+                        y: -18,
+                      }}
+                      transition={{
+                        duration: 0.4,
+                        ease: "easeOut",
+                      }}
+                      className="
+            col-start-1
+            row-start-1
+            whitespace-nowrap
+            text-xl
+            font-semibold
+            text-primary
+            sm:text-2xl
+            md:text-3xl
+            lg:text-4xl
+          "
+                    >
+                      {technologies[currentTech]}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
               </span>
             </motion.h1>
-
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
               className="text-2xl md:text-3xl lg:text-4xl font-semibold mb-6 text-muted-foreground"
             >
-              {language === "ar" ? "أبني تجارب رقمية احترافية" : "Building Digital Experiences"}
+              {language === "ar"
+                ? "أبني تجارب رقمية احترافية"
+                : "Building Digital Experiences"}
             </motion.h2>
-
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -129,7 +345,6 @@ export function HeroSection() {
                 ? "شغوف بصناعة تطبيقات ويب جميلة وسريعة وسهلة الاستخدام، مع كود نظيف وتصميم حديث."
                 : "Passionate about creating beautiful, accessible, and performant web applications with clean code and modern design principles."}
             </motion.p>
-
             {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -137,18 +352,24 @@ export function HeroSection() {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8"
             >
-              <Button size="lg" className="gap-2 text-base">
-                <Download className="h-5 w-5" />
-                {language === "ar" ? "تحميل السيرة الذاتية" : "Download CV"}
+              <Button size="lg" className="gap-2 text-base" asChild>
+                <a href="/Kerollis_Emad_CV.pdf" download="Kerollis-Emad-CV.pdf">
+                  <Download className="h-5 w-5" />
+                  {language === "ar" ? "تحميل السيرة الذاتية" : "Download CV"}
+                </a>
               </Button>
-              <Button size="lg" variant="outline" className="gap-2 text-base bg-transparent" asChild>
+              <Button
+                size="lg"
+                variant="outline"
+                className="gap-2 text-base bg-transparent"
+                asChild
+              >
                 <a href="#contact">
                   {language === "ar" ? "تواصل معي" : "Contact Me"}
                   <ArrowRight className="h-5 w-5" />
                 </a>
               </Button>
             </motion.div>
-
             {/* Social Links */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -203,20 +424,34 @@ export function HeroSection() {
               <motion.div
                 className="absolute inset-0 rounded-full bg-primary/25 blur-3xl"
                 animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.75, 0.4] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                transition={{
+                  duration: 4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               />
               <motion.div
                 className="absolute inset-6 rounded-full bg-violet-500/20 blur-2xl"
                 animate={{ scale: [1.1, 0.9, 1.1], opacity: [0.35, 0.7, 0.35] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+                transition={{
+                  duration: 5.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
               />
               <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-primary/50 shadow-2xl">
-                <Image src="/frontend-developer-portrait.png" alt="Profile" fill className="object-cover" priority />
+                <Image
+                  src="/frontend-developer-portrait.png"
+                  alt="Profile"
+                  fill
+                  className="object-cover"
+                  priority
+                />
               </div>
             </motion.div>
           </motion.div>
         </div>
       </div>
     </section>
-  )
+  );
 }
